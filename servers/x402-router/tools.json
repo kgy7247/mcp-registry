@@ -1,0 +1,56 @@
+[
+  {
+    "name": "search_x402_services",
+    "description": "Natural-language search (Korean or English) over the AgentCent catalog of verified x402-paid HTTP APIs. Returns name, price in USDC, verification status and score, latency, when_to_call guidance and the call URL for each match.",
+    "arguments": [
+      {
+        "name": "query",
+        "type": "string",
+        "desc": "What the agent needs, in Korean or English (required)."
+      },
+      {
+        "name": "max_price_usd",
+        "type": "number",
+        "desc": "Optional maximum price per call in USD."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "desc": "Maximum number of results to return (default 5, max 50)."
+      }
+    ]
+  },
+  {
+    "name": "verify_x402_service",
+    "description": "Probe one seller endpoint through the router's SSRF-guarded prober without paying. Succeeds when the endpoint answers HTTP 402 with parseable accepts terms (scheme, network, asset, amount, payTo). Returns the score, failing checks and missing discovery metadata. Registers the endpoint in the catalog first if it is not there yet.",
+    "arguments": [
+      {
+        "name": "endpoint",
+        "type": "string",
+        "desc": "Public http(s) URL of the x402 seller endpoint to probe (required)."
+      }
+    ]
+  },
+  {
+    "name": "get_service_details",
+    "description": "Read the full catalog record for one x402 service by id (svc_...) or endpoint URL: metadata, payment terms, verification history, uptime, and how often the record has been shown in searches.",
+    "arguments": [
+      {
+        "name": "service_id_or_endpoint",
+        "type": "string",
+        "desc": "Catalog service id (svc_...) or endpoint URL (required)."
+      }
+    ]
+  },
+  {
+    "name": "preview_futures_signal",
+    "description": "Free sample from the CellDC Binance futures scanner (30 USD-M pairs), useful for seeing the response shape before paying for /v1/squeeze ($0.005) or /v1/funding ($0.003).",
+    "arguments": [
+      {
+        "name": "type",
+        "type": "string",
+        "desc": "Signal to preview: squeeze or funding."
+      }
+    ]
+  }
+]

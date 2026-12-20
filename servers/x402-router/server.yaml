@@ -1,0 +1,18 @@
+name: x402-router
+image: mcp/x402-router
+type: server
+meta:
+  category: search
+  tags:
+    - x402
+    - api-discovery
+    - search
+    - payments
+about:
+  title: X402 Router
+  description: Find and verify x402-paid HTTP APIs before paying — catalog search, payment-free endpoint probes, and catalog details.
+  icon: https://raw.githubusercontent.com/kgy7247/x402-router-mcp/main/icon.png
+source:
+  project: https://github.com/kgy7247/x402-router-mcp
+  branch: main
+  commit: d5bf3bd5a54f70f56e2536a85dd25029babc80cd
